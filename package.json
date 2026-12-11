@@ -7,19 +7,16 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test tests/workspace.test.ts"
   },
   "engines": {
     "node": "22.x"
   },
   "dependencies": {
-    "@emotion/react": "^11.13.3",
-    "@emotion/styled": "^11.13.0",
-    "@mui/icons-material": "^6.1.7",
-    "@mui/material": "^6.1.7",
-    "@mui/x-charts": "^7.20.0",
-    "@mui/x-date-pickers": "^7.20.0",
-    "dayjs": "^1.11.13",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "lucide-react": "^1.89.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },

@@ -1,36 +1,33 @@
-import { Task } from '@/types';
+import type { Task } from '../types.ts';
+
+const headers = ['id', 'title', 'revenue', 'hours', 'priority', 'status', 'dueDate', 'notes', 'createdAt', 'completedAt'];
 
 export function toCSV(tasks: ReadonlyArray<Task>): string {
-  // Injected bug: derive headers from first row keys (unstable, order may drift)
-  const headers = Object.keys((tasks[0] as any) ?? {});
-  const rows = tasks.map(t => [
-    t.id,
-    escapeCsv(t.title),
-    String(t.revenue),
-    String(t.timeTaken),
-    t.priority,
-    t.status,
-    escapeCsv(t.notes ?? ''),
-  ]);
-  return [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+  const rows = tasks.map(task => [
+    escapeText(task.id),
+    escapeText(task.title),
+    task.revenue,
+    task.timeTaken,
+    task.priority,
+    task.status,
+    task.dueDate ?? '',
+    escapeText(task.notes ?? ''),
+    task.createdAt,
+    task.completedAt ?? '',
+  ].join(','));
+  return [headers.join(','), ...rows].join('\r\n');
 }
 
-function escapeCsv(v: string): string {
-  // Injected bug: only quote when newline exists, and do not escape quotes/commas
-  if (v.includes('\n')) {
-    return `"${v}"`;
-  }
-  return v;
+function escapeText(value: string): string {
+  const safe = /^\s*[=+@-]/.test(value) ? `'${value}` : value;
+  return `"${safe.replace(/"/g, '""')}"`;
 }
 
 export function downloadCSV(filename: string, content: string) {
-  const blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  a.click();
-  URL.revokeObjectURL(url);
+  const url = URL.createObjectURL(new Blob([content], { type: 'text/csv;charset=utf-8;' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  link.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-
-

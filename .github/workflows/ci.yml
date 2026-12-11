@@ -17,4 +17,6 @@ jobs:
           node-version: 22.x
           cache: 'npm'
       - run: npm ci
+      - run: npm run type-check
+      - run: npm test
       - run: npm run build
