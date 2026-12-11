@@ -1,6 +1,6 @@
-import { computeForecast, computeFunnel, computeRevenuePerHour, computeTotalRevenue, computeVelocityByPriority, computeWeightedPipeline } from '../src/utils/logic.ts';
-import type { Task } from '../src/types.ts';
-import { PRIORITIES, type Insights } from '../src/workspace.ts';
+import { computeForecast, computeFunnel, computeRevenuePerHour, computeTotalRevenue, computeVelocityByPriority, computeWeightedPipeline } from '../src/utils/logic.js';
+import type { Task } from '../src/types.js';
+import { PRIORITIES, type Insights } from '../src/workspace.js';
 
 const WEEK = 7 * 86_400_000;
 

@@ -1,4 +1,4 @@
-import type { Task } from '../types.ts';
+import type { Task } from '../types.js';
 
 const headers = ['id', 'title', 'revenue', 'hours', 'priority', 'status', 'dueDate', 'notes', 'createdAt', 'completedAt'];
 

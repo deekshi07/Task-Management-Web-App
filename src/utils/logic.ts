@@ -1,4 +1,4 @@
-import type { DerivedTask, Task } from '../types.ts';
+import type { DerivedTask, Task } from '../types.js';
 
 /**
  * SAFE ROI calculation and helpers

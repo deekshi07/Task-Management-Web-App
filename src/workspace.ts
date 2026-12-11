@@ -1,4 +1,4 @@
-import type { Priority, Status, Task } from './types.ts';
+import type { Priority, Status, Task } from './types.js';
 
 export const STATUSES: Status[] = ['Todo', 'In Progress', 'Done'];
 export const PRIORITIES: Priority[] = ['High', 'Medium', 'Low'];

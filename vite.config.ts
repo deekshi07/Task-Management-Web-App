@@ -2,8 +2,8 @@ import react from '@vitejs/plugin-react';
 import { Readable } from 'node:stream';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, type Connect, type Plugin } from 'vite';
-import { handleWorkspace } from './server/workspace.ts';
-import { storeWorkspace } from './server/sqlite.ts';
+import { handleWorkspace } from './server/workspace.js';
+import { storeWorkspace } from './server/sqlite.js';
 
 const attachWorkspace = (middlewares: Connect.Server) => {
   middlewares.use((request, response, next) => {

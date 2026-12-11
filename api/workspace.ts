@@ -1,7 +1,7 @@
-import { handleWorkspace } from '../server/workspace.ts';
+import { handleWorkspace } from '../server/workspace.js';
 
 export default {
-  fetch(request: Request) {
+  async fetch(request: Request) {
     return handleWorkspace(request);
   },
 };

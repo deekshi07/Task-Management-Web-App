@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { test } from 'node:test';
-import { handleWorkspace } from '../server/workspace.ts';
-import { toCSV } from '../src/utils/csv.ts';
-import type { Workspace, WorkspaceAction, WorkspaceResponse } from '../src/workspace.ts';
+import workspaceApi from '../api/workspace.js';
+import { toCSV } from '../src/utils/csv.js';
+import type { Workspace, WorkspaceAction, WorkspaceResponse } from '../src/workspace.js';
 
 const task = { title: 'Quarterly review', status: 'Todo', priority: 'High', revenue: 2300, timeTaken: 2.5 } as const;
 
 function send(action: WorkspaceAction, snapshot?: Workspace, revision = snapshot?.revision) {
-  return handleWorkspace(new Request('http://localhost/api/workspace', {
+  return workspaceApi.fetch(new Request('http://localhost/api/workspace', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ id: randomUUID(), action, snapshot, revision }),

@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "noEmit": false,
+    "rootDir": ".",
+    "outDir": ".taskglitch/test-build"
+  },
+  "include": [
+    "api",
+    "server",
+    "tests"
+  ]
+}

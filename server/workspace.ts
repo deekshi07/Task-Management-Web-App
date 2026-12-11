@@ -1,8 +1,8 @@
 import { randomUUID } from 'node:crypto';
-import type { Task } from '../src/types.ts';
-import { PRIORITIES, STATUSES, type ActivityEntry, type TaskInput, type Workspace, type WorkspaceResponse } from '../src/workspace.ts';
-import { createDemo } from './demo.ts';
-import { getInsights } from './insights.ts';
+import type { Task } from '../src/types.js';
+import { PRIORITIES, STATUSES, type ActivityEntry, type TaskInput, type Workspace, type WorkspaceResponse } from '../src/workspace.js';
+import { createDemo } from './demo.js';
+import { getInsights } from './insights.js';
 
 const MAX_TASKS = 250;
 const MAX_ACTIVITY = 50;

@@ -1,8 +1,8 @@
 import { mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import type { Workspace } from '../src/workspace.ts';
-import type { WorkspaceStore } from './workspace.ts';
+import type { Workspace } from '../src/workspace.js';
+import type { WorkspaceStore } from './workspace.js';
 
 let connection: DatabaseSync | undefined;
 

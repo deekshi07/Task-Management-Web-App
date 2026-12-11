@@ -1,5 +1,5 @@
-import type { Priority, Status, Task } from '../src/types.ts';
-import type { ActivityEntry, Workspace } from '../src/workspace.ts';
+import type { Priority, Status, Task } from '../src/types.js';
+import type { ActivityEntry, Workspace } from '../src/workspace.js';
 
 const DAY = 86_400_000;
 

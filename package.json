@@ -8,7 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "type-check": "tsc --noEmit",
-    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test tests/workspace.test.ts"
+    "test": "tsc --project tsconfig.api.json && node --test .taskglitch/test-build/tests/workspace.test.js"
   },
   "engines": {
     "node": "22.x"
